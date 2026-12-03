@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 24, 28, 33;
-  --background-start-rgb: 250, 246, 240;
-  --background-end-rgb: 245, 241, 235;
+  --foreground-rgb: 245, 250, 255;
+  --background-start-rgb: 13, 13, 13;
+  --background-end-rgb: 18, 18, 18;
 }
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: #fbf9f5;
+  background: #0d0d0d;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -22,14 +22,14 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #121212;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d1c7bc;
+  background: #3a3a3a;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b8aba0;
+  background: #505050;
 }
 
 /* Leaflet map styles */
@@ -42,53 +42,24 @@ body {
 
 /* Theme overrides */
 html[data-theme='light'] body {
-  background-color: #ffffff;
-  color: #171717;
+  background-color: #fbf9f5;
+  color: #262626;
 }
 
 html[data-theme='dark'] body {
-  background-color: #121212;
-  color: #f5f5f5;
+  background-color: #0d0d0d;
+  color: rgb(var(--foreground-rgb));
 }
 
-html[data-theme='dark'] .bg-\[\#FAF7F2\] {
-  background-color: #121212 !important;
-}
-
-html[data-theme='dark'] .bg-white {
-  background-color: #1e1e1e !important;
-  color: #f5f5f5 !important;
-}
-
-html[data-theme='dark'] .border-\[\#E8E1D7\] {
-  border-color: #2e2e2e !important;
-}
-
-html[data-theme='dark'] .text-neutral-900 {
-  color: #f5f5f5 !important;
-}
-
-html[data-theme='dark'] .text-neutral-500,
-html[data-theme='dark'] .text-neutral-600 {
-  color: #a3a3a3 !important;
+/* Fix low-contrast header backgrounds */
+html[data-theme='dark'] .bg-white,
+html[data-theme='dark'] .bg-neutral-50,
+html[data-theme='dark'] .bg-neutral-100 {
+  background-color: #1a1a1a !important;
 }
 
 html[data-theme='light'] .bg-\[\#FAF7F2\] {
   background-color: #ffffff !important;
-}
-
-html[data-theme='dark'] .bg-neutral-50,
-html[data-theme='dark'] .bg-neutral-100 {
-  background-color: #262626 !important;
-}
-
-html[data-theme='dark'] .text-neutral-800,
-html[data-theme='dark'] .text-neutral-700 {
-  color: #e5e5e5 !important;
-}
-
-html[data-theme='dark'] .border-neutral-200 {
-  border-color: #333333 !important;
 }
 
 /* Complete Dark Theme coverage across all components (including MobileBottomNav, Navbar, Modals, Inputs) */
@@ -102,14 +73,20 @@ html[data-theme='dark'] .bg-white\/80 {
 html[data-theme='dark'] .bg-brand-50,
 html[data-theme='dark'] .bg-amber-50,
 html[data-theme='dark'] .bg-emerald-50,
-html[data-theme='dark'] .bg-rose-50 {
+html[data-theme='dark'] .bg-rose-50,
+html[data-theme='dark'] .bg-sky-50,
+html[data-theme='dark'] .bg-purple-50,
+html[data-theme='dark'] .bg-violet-50 {
   background-color: #262626 !important;
 }
 
 html[data-theme='dark'] .border-neutral-100,
 html[data-theme='dark'] .border-neutral-300,
 html[data-theme='dark'] .border-amber-200,
-html[data-theme='dark'] .border-brand-200 {
+html[data-theme='dark'] .border-brand-200,
+html[data-theme='dark'] .border-sky-200,
+html[data-theme='dark'] .border-emerald-200,
+html[data-theme='dark'] .border-purple-200 {
   border-color: #333333 !important;
 }
 
@@ -136,12 +113,137 @@ html[data-theme='dark'] [class*='bg-orange-50'],
 html[data-theme='dark'] [class*='bg-yellow-50'],
 html[data-theme='dark'] [class*='bg-neutral-100'],
 html[data-theme='dark'] [class*='bg-slate-50'],
-html[data-theme='dark'] [class*='bg-stone-50'] {
+html[data-theme='dark'] [class*='bg-stone-50'],
+html[data-theme='dark'] [class*='bg-sky-50'],
+html[data-theme='dark'] [class*='bg-purple-50'],
+html[data-theme='dark'] [class*='bg-violet-50'],
+html[data-theme='dark'] [class*='bg-emerald-50'],
+html[data-theme='dark'] [class*='bg-rose-50'],
+html[data-theme='dark'] [class*='bg-red-50'],
+html[data-theme='dark'] [class*='bg-blue-50'] {
   background-color: #242424 !important;
 }
 
 html[data-theme='dark'] .text-amber-900,
-html[data-theme='dark'] .text-orange-900 {
+html[data-theme='dark'] .text-orange-900,
+html[data-theme='dark'] .text-sky-900,
+html[data-theme='dark'] .text-emerald-900,
+html[data-theme='dark'] .text-purple-900 {
+  color: #fde68a !important;
+}
+
+/* Dark mode for common light backgrounds */
+html[data-theme='dark'] .bg-white,
+html[data-theme='dark'] .bg-neutral-50,
+html[data-theme='dark'] .bg-neutral-100,
+html[data-theme='dark'] .bg-slate-50,
+html[data-theme='dark'] .bg-slate-100 {
+  background-color: #1e1e1e !important;
+  color: #f5f5f5 !important;
+}
+
+/* Dark mode borders */
+html[data-theme='dark'] .border-neutral-200,
+html[data-theme='dark'] .border-neutral-300,
+html[data-theme='dark'] .border-slate-200,
+html[data-theme='dark'] .border-slate-300,
+html[data-theme='dark'] .border-gray-200,
+html[data-theme='dark'] .border-gray-300 {
+  border-color: #333333 !important;
+}
+
+/* Dark mode text colors */
+html[data-theme='dark'] .text-neutral-900,
+html[data-theme='dark'] .text-neutral-800,
+html[data-theme='dark'] .text-slate-900,
+html[data-theme='dark'] .text-slate-800,
+html[data-theme='dark'] .text-gray-900,
+html[data-theme='dark'] .text-gray-800 {
+  color: #f5f5f5 !important;
+}
+
+html[data-theme='dark'] .text-neutral-700,
+html[data-theme='dark'] .text-neutral-600,
+html[data-theme='dark'] .text-neutral-500,
+html[data-theme='dark'] .text-slate-700,
+html[data-theme='dark'] .text-slate-600,
+html[data-theme='dark'] .text-slate-500,
+html[data-theme='dark'] .text-gray-700,
+html[data-theme='dark'] .text-gray-600,
+html[data-theme='dark'] .text-gray-500 {
+  color: #a3a3a3 !important;
+}
+
+/* Dark mode for brand-500/600/700 text on dark backgrounds */
+html[data-theme='dark'] .text-brand-600,
+html[data-theme='dark'] .text-brand-700 {
+  color: #fbbf24 !important;
+}
+
+html[data-theme='dark'] .text-brand-500 {
+  color: #fcd34d !important;
+}
+
+/* Dark mode hover states */
+html[data-theme='dark'] .hover\:bg-neutral-50:hover,
+html[data-theme='dark'] .hover\:bg-neutral-100:hover,
+html[data-theme='dark'] .hover\:bg-slate-50:hover,
+html[data-theme='dark'] .hover\:bg-slate-100:hover {
+  background-color: #2a2a2a !important;
+}
+
+html[data-theme='dark'] .hover\:bg-brand-50:hover,
+html[data-theme='dark'] .hover\:bg-amber-50:hover {
+  background-color: #2a2a2a !important;
+}
+
+html[data-theme='dark'] .hover\:bg-emerald-50:hover {
+  background-color: #1a2a1a !important;
+}
+
+html[data-theme='dark'] .hover\:bg-purple-50:hover {
+  background-color: #2a1a2a !important;
+}
+
+html[data-theme='dark'] .hover\:bg-sky-50:hover {
+  background-color: #1a2a2a !important;
+}
+
+/* Dark mode for specific component backgrounds */
+html[data-theme='dark'] .bg-\[\#FAF7F2\] {
+  background-color: #121212 !important;
+}
+
+html[data-theme='dark'] .bg-\[\#EBE4DC\],
+html[data-theme='dark'] .bg-\[\#E8E1D7\],
+html[data-theme='dark'] .bg-\[\#E4DDD3\] {
+  background-color: #2a2a2a !important;
+}
+
+/* Dark mode for banner overlay gradients - ensure they work on dark backgrounds */
+html[data-theme='dark'] [class*='from-'][class*='via-'][class*='to-'] {
+  /* Gradient overlays should work fine as they use rgba */
+}
+
+/* Dark mode for notification/badge backgrounds */
+html[data-theme='dark'] .bg-red-100,
+html[data-theme='dark'] .bg-amber-100,
+html[data-theme='dark'] .bg-sky-100,
+html[data-theme='dark'] .bg-orange-100,
+html[data-theme='dark'] .bg-purple-100,
+html[data-theme='dark'] .bg-indigo-100,
+html[data-theme='dark'] .bg-emerald-100 {
+  background-color: #2a2a2a !important;
+}
+
+/* Dark mode for badge text */
+html[data-theme='dark'] .text-red-800,
+html[data-theme='dark'] .text-amber-800,
+html[data-theme='dark'] .text-sky-800,
+html[data-theme='dark'] .text-orange-800,
+html[data-theme='dark'] .text-purple-800,
+html[data-theme='dark'] .text-indigo-800,
+html[data-theme='dark'] .text-emerald-800 {
   color: #fde68a !important;
 }
 
